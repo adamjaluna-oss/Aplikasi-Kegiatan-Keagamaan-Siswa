@@ -91,15 +91,14 @@
 
   <script>
     // =========================================================================
-    // 1. KONFIGURASI STRUKTUR PERTANYAAN KEAGAMAAN (ISLAM, KRISTEN, KATHOLIK)
+    // 1. KONFIGURASI FORMULIR 3 AGAMA (ISLAM, KRISTEN, KATHOLIK)
     // =========================================================================
     const FORM_CONFIG = {
       islam: {
         label: 'Agama Islam',
-        color: 'emerald',
-        badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        icon: 'fa-mosque',
+        badgeClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200',
         headerBg: 'from-emerald-600 to-teal-700',
-        icon: 'fa-moon',
         items: [
           { id: 'isl_1', type: 'standard', title: '1. Bangun Tidur' },
           { id: 'isl_2', type: 'standard', title: '2. Sholat Subuh' },
@@ -112,42 +111,24 @@
             id: 'isl_8',
             type: 'multi_custom',
             title: '8. Kegiatan di Rumah',
-            subtitle: 'Isi hingga 5 kegiatan positif yang dilakukan di rumah beserta waktu (format 24 jam) dan status pelaksanaannya.',
-            slots: [
-              { placeholder: 'Kegiatan di rumah ke-1 (misal: Membantu orang tua)' },
-              { placeholder: 'Kegiatan di rumah ke-2 (misal: Mengerjakan PR)' },
-              { placeholder: 'Kegiatan di rumah ke-3' },
-              { placeholder: 'Kegiatan di rumah ke-4' },
-              { placeholder: 'Kegiatan di rumah ke-5' }
-            ]
+            subtitle: 'Isi hingga 5 kegiatan positif yang dilakukan di rumah beserta waktu dan status pelaksanaannya.',
+            slots: Array.from({ length: 5 }, (_, i) => ({ placeholder: `Kegiatan di rumah ke-${i + 1}...` }))
           },
           { id: 'isl_9', type: 'standard', title: '9. Sholat Magrib' },
           {
             id: 'isl_10',
             type: 'multi_custom',
             title: '10. Kegiatan Setelah Sholat Magrib',
-            subtitle: 'Isi hingga 5 kegiatan setelah Sholat Magrib.',
-            slots: [
-              { placeholder: 'Kegiatan setelah Magrib ke-1' },
-              { placeholder: 'Kegiatan setelah Magrib ke-2' },
-              { placeholder: 'Kegiatan setelah Magrib ke-3' },
-              { placeholder: 'Kegiatan setelah Magrib ke-4' },
-              { placeholder: 'Kegiatan setelah Magrib ke-5' }
-            ]
+            subtitle: 'Isi hingga 5 kegiatan setelah Sholat Magrib beserta waktu dan status pelaksanaannya.',
+            slots: Array.from({ length: 5 }, (_, i) => ({ placeholder: `Kegiatan setelah Magrib ke-${i + 1}...` }))
           },
           { id: 'isl_11', type: 'standard', title: "11. Sholat Isya'" },
           {
             id: 'isl_12',
             type: 'multi_custom',
             title: "12. Kegiatan Setelah Sholat Isya'",
-            subtitle: "Isi hingga 5 kegiatan setelah Sholat Isya'.",
-            slots: [
-              { placeholder: "Kegiatan setelah Isya' ke-1" },
-              { placeholder: "Kegiatan setelah Isya' ke-2" },
-              { placeholder: "Kegiatan setelah Isya' ke-3" },
-              { placeholder: "Kegiatan setelah Isya' ke-4" },
-              { placeholder: "Kegiatan setelah Isya' ke-5" }
-            ]
+            subtitle: "Isi hingga 5 kegiatan setelah Sholat Isya' beserta waktu dan status pelaksanaannya.",
+            slots: Array.from({ length: 5 }, (_, i) => ({ placeholder: `Kegiatan setelah Isya' ke-${i + 1}...` }))
           },
           { id: 'isl_13', type: 'standard', title: '13. Tidur' },
           { id: 'isl_14', type: 'standard', title: '14. Sholat Malam' },
@@ -155,30 +136,29 @@
             id: 'isl_15',
             type: 'multi_mixed',
             title: '15. Kegiatan Keagamaan',
-            subtitle: 'Terdapat 3 kegiatan utama (Mengaji, Tadarus, TPA) dan 2 kolom tambahan untuk kegiatan keagamaan lainnya.',
+            subtitle: 'Mengaji, Tadarus, TPA, serta 2 kolom tambahan untuk kegiatan keagamaan lainnya.',
             slots: [
               { fixedLabel: 'Mengaji', readonly: true },
               { fixedLabel: 'Tadarus', readonly: true },
               { fixedLabel: 'TPA', readonly: true },
-              { placeholder: 'Kegiatan keagamaan lainnya (opsional)' },
-              { placeholder: 'Kegiatan keagamaan lainnya (opsional)' }
+              { placeholder: 'Kegiatan keagamaan lainnya 1 (opsional)...', readonly: false },
+              { placeholder: 'Kegiatan keagamaan lainnya 2 (opsional)...', readonly: false }
             ]
           },
           {
             id: 'isl_16',
             type: 'observed_events',
             title: '16. Peristiwa Baik dan Kurang Baik Yang Dilihat',
-            subtitle: 'Tuliskan hingga 8 peristiwa baik maupun kurang baik yang dilihat di lingkungan sekitar beserta waktu kejadian (format 24 jam).',
+            subtitle: 'Tuliskan hingga 8 deskripsi peristiwa baik maupun kurang baik yang dilihat hari ini.',
             count: 8
           }
         ]
       },
       kristen: {
         label: 'Agama Kristen',
-        color: 'sky',
-        badgeClass: 'bg-sky-100 text-sky-800 border-sky-200',
-        headerBg: 'from-sky-600 to-blue-700',
         icon: 'fa-cross',
+        badgeClass: 'bg-sky-100 text-sky-800 border border-sky-200',
+        headerBg: 'from-sky-600 to-blue-700',
         items: [
           { id: 'krs_1', type: 'standard', title: '1. Bangun Tidur' },
           { id: 'krs_2', type: 'standard', title: '2. Doa Pagi / Saat Teduh' },
@@ -189,27 +169,15 @@
             id: 'krs_6',
             type: 'multi_custom',
             title: '6. Kegiatan Di Rumah',
-            subtitle: 'Isi hingga 5 kegiatan positif yang dilakukan di rumah beserta waktu (format 24 jam) dan status pelaksanaannya.',
-            slots: [
-              { placeholder: 'Kegiatan di rumah ke-1' },
-              { placeholder: 'Kegiatan di rumah ke-2' },
-              { placeholder: 'Kegiatan di rumah ke-3' },
-              { placeholder: 'Kegiatan di rumah ke-4' },
-              { placeholder: 'Kegiatan di rumah ke-5' }
-            ]
+            subtitle: 'Isi hingga 5 kegiatan positif yang dilakukan di rumah beserta waktu dan status pelaksanaannya.',
+            slots: Array.from({ length: 5 }, (_, i) => ({ placeholder: `Kegiatan di rumah ke-${i + 1}...` }))
           },
           {
             id: 'krs_7',
             type: 'multi_custom',
             title: '7. Kegiatan Malam Hari',
-            subtitle: 'Isi hingga 5 kegiatan positif pada malam hari.',
-            slots: [
-              { placeholder: 'Kegiatan malam hari ke-1' },
-              { placeholder: 'Kegiatan malam hari ke-2' },
-              { placeholder: 'Kegiatan malam hari ke-3' },
-              { placeholder: 'Kegiatan malam hari ke-4' },
-              { placeholder: 'Kegiatan malam hari ke-5' }
-            ]
+            subtitle: 'Isi hingga 5 kegiatan malam hari beserta waktu dan status pelaksanaannya.',
+            slots: Array.from({ length: 5 }, (_, i) => ({ placeholder: `Kegiatan malam hari ke-${i + 1}...` }))
           },
           { id: 'krs_8', type: 'standard', title: '8. Doa Malam' },
           { id: 'krs_9', type: 'standard', title: '9. Membaca Kitab Suci' },
@@ -218,30 +186,29 @@
             id: 'krs_11',
             type: 'multi_mixed',
             title: '11. Kegiatan Keagamaan',
-            subtitle: 'Terdapat kegiatan Jumat Religi dilanjut PA dan 4 kolom kosong untuk kegiatan keagamaan lainnya.',
+            subtitle: 'Jumat Religi dilanjut PA serta 4 kolom tambahan untuk kegiatan keagamaan lainnya.',
             slots: [
               { fixedLabel: 'Jumat Religi dilanjut PA', readonly: true },
-              { placeholder: 'Kegiatan keagamaan lainnya ke-2' },
-              { placeholder: 'Kegiatan keagamaan lainnya ke-3' },
-              { placeholder: 'Kegiatan keagamaan lainnya ke-4' },
-              { placeholder: 'Kegiatan keagamaan lainnya ke-5' }
+              { placeholder: 'Kegiatan keagamaan lainnya 1 (opsional)...', readonly: false },
+              { placeholder: 'Kegiatan keagamaan lainnya 2 (opsional)...', readonly: false },
+              { placeholder: 'Kegiatan keagamaan lainnya 3 (opsional)...', readonly: false },
+              { placeholder: 'Kegiatan keagamaan lainnya 4 (opsional)...', readonly: false }
             ]
           },
           {
             id: 'krs_12',
             type: 'observed_events',
             title: '12. Peristiwa Baik dan Kurang Baik Yang Dilihat',
-            subtitle: 'Tuliskan hingga 8 peristiwa baik maupun kurang baik yang dilihat di lingkungan sekitar beserta waktu kejadian (format 24 jam).',
+            subtitle: 'Tuliskan hingga 8 deskripsi peristiwa baik maupun kurang baik yang dilihat hari ini.',
             count: 8
           }
         ]
       },
       katholik: {
         label: 'Agama Katholik',
-        color: 'amber',
-        badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
+        icon: 'fa-church',
+        badgeClass: 'bg-amber-100 text-amber-800 border border-amber-200',
         headerBg: 'from-amber-600 to-orange-700',
-        icon: 'fa-hands-praying',
         items: [
           { id: 'kat_1', type: 'standard', title: '1. Bangun Tidur' },
           { id: 'kat_2', type: 'standard', title: '2. Doa Bangun Pagi' },
@@ -253,28 +220,16 @@
             id: 'kat_7',
             type: 'multi_custom',
             title: '7. Kegiatan Di Rumah',
-            subtitle: 'Isi hingga 5 kegiatan positif yang dilakukan di rumah beserta waktu (format 24 jam) dan status pelaksanaannya.',
-            slots: [
-              { placeholder: 'Kegiatan di rumah ke-1' },
-              { placeholder: 'Kegiatan di rumah ke-2' },
-              { placeholder: 'Kegiatan di rumah ke-3' },
-              { placeholder: 'Kegiatan di rumah ke-4' },
-              { placeholder: 'Kegiatan di rumah ke-5' }
-            ]
+            subtitle: 'Isi hingga 5 kegiatan positif yang dilakukan di rumah beserta waktu dan status pelaksanaannya.',
+            slots: Array.from({ length: 5 }, (_, i) => ({ placeholder: `Kegiatan di rumah ke-${i + 1}...` }))
           },
-          { id: 'kat_8', type: 'standard', title: '8. Doa Malaikat Tuhan (Sore)' },
+          { id: 'kat_8', type: 'standard', title: '8. Doa Malaikat Tuhan (Sore/Petang)' },
           {
             id: 'kat_9',
             type: 'multi_custom',
             title: '9. Kegiatan Malam Hari',
-            subtitle: 'Isi hingga 5 kegiatan positif pada malam hari.',
-            slots: [
-              { placeholder: 'Kegiatan malam hari ke-1' },
-              { placeholder: 'Kegiatan malam hari ke-2' },
-              { placeholder: 'Kegiatan malam hari ke-3' },
-              { placeholder: 'Kegiatan malam hari ke-4' },
-              { placeholder: 'Kegiatan malam hari ke-5' }
-            ]
+            subtitle: 'Isi hingga 5 kegiatan malam hari beserta waktu dan status pelaksanaannya.',
+            slots: Array.from({ length: 5 }, (_, i) => ({ placeholder: `Kegiatan malam hari ke-${i + 1}...` }))
           },
           { id: 'kat_10', type: 'standard', title: '10. Doa Malam' },
           { id: 'kat_11', type: 'standard', title: '11. Membaca Kitab Suci' },
@@ -283,20 +238,20 @@
             id: 'kat_13',
             type: 'multi_mixed',
             title: '13. Kegiatan Keagamaan',
-            subtitle: 'Terdapat kegiatan Jumat Religi Persiska dan 4 kolom kosong untuk kegiatan keagamaan lainnya.',
+            subtitle: 'Jumat Religi Persiska serta 4 kolom tambahan untuk kegiatan keagamaan lainnya.',
             slots: [
               { fixedLabel: 'Jumat Religi Persiska', readonly: true },
-              { placeholder: 'Kegiatan keagamaan lainnya ke-2' },
-              { placeholder: 'Kegiatan keagamaan lainnya ke-3' },
-              { placeholder: 'Kegiatan keagamaan lainnya ke-4' },
-              { placeholder: 'Kegiatan keagamaan lainnya ke-5' }
+              { placeholder: 'Kegiatan keagamaan lainnya 1 (opsional)...', readonly: false },
+              { placeholder: 'Kegiatan keagamaan lainnya 2 (opsional)...', readonly: false },
+              { placeholder: 'Kegiatan keagamaan lainnya 3 (opsional)...', readonly: false },
+              { placeholder: 'Kegiatan keagamaan lainnya 4 (opsional)...', readonly: false }
             ]
           },
           {
             id: 'kat_14',
             type: 'observed_events',
             title: '14. Peristiwa Baik dan Kurang Baik Yang Dilihat',
-            subtitle: 'Tuliskan hingga 8 peristiwa baik maupun kurang baik yang dilihat di lingkungan sekitar beserta waktu kejadian (format 24 jam).',
+            subtitle: 'Tuliskan hingga 8 deskripsi peristiwa baik maupun kurang baik yang dilihat hari ini.',
             count: 8
           }
         ]
@@ -304,16 +259,9 @@
     };
 
     // =========================================================================
-    // 2. LOGIKA WAKTU WIB & KOMPONEN INPUT JAM INDONESIA 24 JAM (TANPA AM/PM)
+    // 2. LOGIKA WAKTU WIB REAL-TIME & KOMPONEN INPUT JAM INDONESIA 24 JAM
     // =========================================================================
-    const TIME_STATE = {
-      simulatedIso: null
-    };
-
     function getCurrentWIBDate() {
-      if (TIME_STATE.simulatedIso) {
-        return new Date(TIME_STATE.simulatedIso);
-      }
       const now = new Date();
       const utc = now.getTime() + now.getTimezoneOffset() * 60000;
       return new Date(utc + 7 * 3600000);
@@ -1051,7 +999,7 @@
            </div>`;
 
       return `
-        <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               ${navLogoHtml}
@@ -1139,54 +1087,38 @@
         ${renderTopNavbar(user)}
         <main class="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 py-6 space-y-6">
           
-          <!-- Banner Status Waktu Pengisian WIB -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <!-- Banner Status Waktu Pengisian WIB Real-Time -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-1">
               <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
                 <i class="fa-regular fa-clock"></i>
-                <span>Waktu Server: ${escapeHtml(win.currentWibText)}</span>
+                <span>Waktu Real-Time: ${escapeHtml(win.currentWibText)}</span>
               </div>
               <h2 class="text-base sm:text-lg font-extrabold text-slate-900 pt-1">
                 Periode Jurnal Aktif: <span class="text-emerald-700">${escapeHtml(win.targetJournalDateFormatted)}</span>
               </h2>
               <p class="text-xs text-slate-500">
-                Batas pengisian: <strong>${escapeHtml(win.windowStartText)}</strong> s.d. <strong>${escapeHtml(win.windowEndText)}</strong> (1x pengisian/hari).
+                Batas pengisian: <strong>${escapeHtml(win.windowStartText)}</strong> s.d. <strong>${escapeHtml(win.windowEndText)}</strong> (1x pengisian per hari, tidak dapat mengisi hari sebelumnya jika terlewat).
               </p>
             </div>
-
-            <!-- Simulasi Jam WIB -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center gap-2">
-              <div class="text-[11px] font-bold text-slate-600 w-full sm:w-auto">
-                <i class="fa-solid fa-flask text-amber-500 mr-1"></i>Uji Waktu WIB:
-              </div>
-              <input type="datetime-local" id="sim-wib-input"
-                value="${TIME_STATE.simulatedIso || ''}"
-                class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
-              <button type="button" data-action="apply-sim-time"
-                class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold cursor-pointer">
-                Terapkan
-              </button>
-              ${TIME_STATE.simulatedIso ? `
-                <button type="button" data-action="reset-sim-time"
-                  class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">
-                  Reset
-                </button>
-              ` : ''}
+            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-700 flex items-center gap-2 shrink-0">
+              <i class="fa-solid fa-lock text-emerald-600"></i>
+              <span>Pengisian Real-Time Terkunci</span>
             </div>
           </div>
 
           <!-- Navigasi Tab Siswa -->
-          <div class="flex gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-xs">
+          <div class="flex gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
             <button type="button" data-action="set-student-tab" data-tab="isi"
               class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
-                APP_STATE.studentTab === 'isi' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-50'
+                APP_STATE.studentTab === 'isi' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50'
               }">
               <i class="fa-solid fa-pen-to-square"></i>
               <span>Isi Kegiatan Hari Ini</span>
             </button>
             <button type="button" data-action="set-student-tab" data-tab="riwayat"
               class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
-                APP_STATE.studentTab === 'riwayat' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-50'
+                APP_STATE.studentTab === 'riwayat' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50'
               }">
               <i class="fa-solid fa-clock-rotate-left"></i>
               <span>Riwayat Jurnal Saya (${myJournals.length})</span>
@@ -1318,7 +1250,7 @@
           </div>
 
           <!-- Tombol Kirim Jurnal -->
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
             <div class="text-xs text-slate-600">
               Pastikan semua waktu (24 jam) dan keterangan <strong>Ya / Tidak</strong> sudah diisi dengan benar sebelum mengirim.
             </div>
@@ -1335,7 +1267,7 @@
     function renderFormItemCard(item) {
       if (item.type === 'standard') {
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs hover:border-slate-300 transition">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm hover:border-slate-300 transition">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(item.title)}</div>
               <div class="flex flex-wrap items-center gap-3">
@@ -1360,14 +1292,14 @@
 
       if (item.type === 'multi_custom' || item.type === 'multi_mixed') {
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-3">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
             <div>
               <h4 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(item.title)}</h4>
               <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(item.subtitle)}</p>
             </div>
             <div class="space-y-2.5 pt-1">
               ${item.slots.map((slot, idx) => `
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col md:flex-row md:items-center gap-2.5">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row md:items-center gap-2.5">
                   <div class="flex-1 flex items-center gap-2">
                     <span class="w-6 h-6 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
                     ${slot.readonly
@@ -1400,7 +1332,7 @@
 
       if (item.type === 'observed_events') {
         return `
-          <div class="bg-white rounded-2xl border border-indigo-200 p-4 sm:p-5 shadow-2xs space-y-3">
+          <div class="bg-white rounded-2xl border border-indigo-200 p-4 sm:p-5 shadow-sm space-y-3">
             <div>
               <h4 class="font-bold text-indigo-950 text-sm sm:text-base flex items-center gap-2">
                 <i class="fa-solid fa-eye text-indigo-600"></i>
@@ -1410,7 +1342,7 @@
             </div>
             <div class="space-y-2.5 pt-1">
               ${Array.from({ length: item.count }).map((_, idx) => `
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col lg:flex-row lg:items-center gap-2.5">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col lg:flex-row lg:items-center gap-2.5">
                   <div class="flex-1 flex items-center gap-2">
                     <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
                     <input type="text" name="obs_desc_${item.id}_${idx}"
@@ -1454,7 +1386,7 @@
             const stats = evaluateJournalStats(j);
             const cfg = FORM_CONFIG[j.agama] || FORM_CONFIG.islam;
             return `
-              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
                 <div class="space-y-2">
                   <div class="flex items-center justify-between gap-2">
                     <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${cfg.badgeClass}">${cfg.label}</span>
@@ -1526,7 +1458,7 @@
       const b = DB.branding;
 
       return `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-5 animate-fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5 animate-fade-in">
           <!-- Bar Kontrol Filter & Tombol Unduh/Cetak F4 -->
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4 no-print">
             <div>
@@ -1550,7 +1482,7 @@
               </button>
 
               <button type="button" data-action="print-f4-sheet"
-                class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs">
+                class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm">
                 <i class="fa-solid fa-print"></i> Unduh / Cetak 1 Lembar F4 (PDF)
               </button>
             </div>
@@ -1642,7 +1574,7 @@
         <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
           
           <!-- Header & Filter Tanggal Guru -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Dashboard Monitoring Keagamaan Siswa</h2>
               <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -1658,13 +1590,13 @@
 
           <!-- Kartu Statistik Keseluruhan -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
               <div class="text-xs font-bold text-slate-500 uppercase">Total Siswa Aktif</div>
               <div class="text-3xl font-extrabold text-slate-900 mt-1">${stats.totalStudents}</div>
               <div class="text-xs text-slate-500 mt-1">Tersebar di 3 Angkatan (21 Kelas)</div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-emerald-200 p-5 shadow-2xs">
+            <div class="bg-white rounded-2xl border border-emerald-200 p-5 shadow-sm">
               <div class="text-xs font-bold text-emerald-700 uppercase">Prosentase Mengisi Jurnal</div>
               <div class="flex items-end justify-between mt-1">
                 <div class="text-3xl font-extrabold text-emerald-600">${stats.pctFilled}%</div>
@@ -1675,7 +1607,7 @@
               </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-2xs">
+            <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-sm">
               <div class="text-xs font-bold text-rose-700 uppercase">Prosentase Belum Mengisi</div>
               <div class="flex items-end justify-between mt-1">
                 <div class="text-3xl font-extrabold text-rose-600">${stats.pctUnfilled}%</div>
@@ -1686,7 +1618,7 @@
               </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-sky-200 p-5 shadow-2xs">
+            <div class="bg-white rounded-2xl border border-sky-200 p-5 shadow-sm">
               <div class="text-xs font-bold text-sky-700 uppercase">Pelaksanaan Ibadah (Ya)</div>
               <div class="flex items-end justify-between mt-1">
                 <div class="text-3xl font-extrabold text-sky-600">${stats.pctExecYa}%</div>
@@ -1699,7 +1631,7 @@
           </div>
 
           <!-- Navigasi Sub-Tab Guru -->
-          <div class="flex flex-wrap gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-2xs">
+          <div class="flex flex-wrap gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
             <button type="button" data-action="set-guru-tab" data-tab="ringkasan"
               class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
                 APP_STATE.guruTab === 'ringkasan' ? 'bg-sky-600 text-white' : 'text-slate-600 hover:bg-slate-50'
@@ -1734,14 +1666,14 @@
           ${angkatans.map(ang => {
             const list = classStats.filter(c => c.angkatan === ang);
             return `
-              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-4">
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                   <h3 class="text-base font-extrabold text-slate-900">Angkatan Kelas ${ang} (7 Kelas)</h3>
                   <span class="text-xs font-semibold text-slate-500">Total ${list.reduce((a, b) => a + b.totalStudents, 0)} Siswa</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
                   ${list.map(c => `
-                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5">
                       <div class="flex items-center justify-between">
                         <span class="font-extrabold text-slate-900 text-sm">Kelas ${escapeHtml(c.namaKelas)}</span>
                         <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700">${c.totalStudents} Siswa</span>
@@ -1776,7 +1708,7 @@
 
     function renderGuruStudentDetailTable(students, selectedDate) {
       return `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-4 animate-fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 animate-fade-in">
           <div class="flex flex-wrap items-center gap-3">
             <select id="guru-angkatan-filter" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white">
               <option value="ALL" ${APP_STATE.guruFilterAngkatan === 'ALL' ? 'selected' : ''}>Semua Angkatan (VII, VIII, IX)</option>
@@ -1813,7 +1745,7 @@
                   const st = jrn ? evaluateJournalStats(jrn) : null;
                   const cfg = FORM_CONFIG[s.agama] || FORM_CONFIG.islam;
                   return `
-                    <tr class="hover:bg-slate-50/80 transition">
+                    <tr class="hover:bg-slate-50 transition">
                       <td class="py-3.5 px-4 font-bold text-slate-900">${escapeHtml(s.name)}</td>
                       <td class="py-3.5 px-4 font-semibold text-slate-700">${escapeHtml(s.kelas)}</td>
                       <td class="py-3.5 px-4">
@@ -1877,12 +1809,12 @@
         <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
           
           <!-- Navigasi Menu Admin -->
-          <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-2xs flex flex-wrap gap-1.5">
+          <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap gap-1.5">
             ${tabs.map(t => `
               <button type="button" data-action="set-admin-tab" data-tab="${t.id}"
                 class="px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   APP_STATE.adminTab === t.id
-                    ? 'bg-purple-700 text-white shadow-xs'
+                    ? 'bg-purple-700 text-white shadow-sm'
                     : 'text-slate-600 hover:bg-slate-100'
                 }">
                 <i class="fa-solid ${t.icon}"></i>
@@ -1908,7 +1840,7 @@
     function renderAdminStatsSection(stats, win) {
       return `
         <div class="space-y-6 animate-fade-in">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-wrap items-center justify-between gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 class="text-lg font-extrabold text-slate-900">Ringkasan Prosentase Keagamaan Siswa</h2>
               <p class="text-xs text-slate-500">Periode Jurnal Aktif: <strong>${escapeHtml(win.targetJournalDateFormatted)}</strong></p>
@@ -1919,22 +1851,22 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white rounded-2xl border border-emerald-200 p-5 shadow-2xs">
+            <div class="bg-white rounded-2xl border border-emerald-200 p-5 shadow-sm">
               <div class="text-xs font-bold text-emerald-700 uppercase">Siswa Sudah Mengisi</div>
               <div class="text-3xl font-extrabold text-emerald-600 mt-1">${stats.pctFilled}%</div>
               <div class="text-xs text-slate-500 mt-1">${stats.filledCount} dari ${stats.totalStudents} siswa</div>
             </div>
-            <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-2xs">
+            <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-sm">
               <div class="text-xs font-bold text-rose-700 uppercase">Siswa Tidak Mengisi</div>
               <div class="text-3xl font-extrabold text-rose-600 mt-1">${stats.pctUnfilled}%</div>
               <div class="text-xs text-slate-500 mt-1">${stats.unfilledCount} dari ${stats.totalStudents} siswa</div>
             </div>
-            <div class="bg-white rounded-2xl border border-sky-200 p-5 shadow-2xs">
+            <div class="bg-white rounded-2xl border border-sky-200 p-5 shadow-sm">
               <div class="text-xs font-bold text-sky-700 uppercase">Melaksanakan Kegiatan (Ya)</div>
               <div class="text-3xl font-extrabold text-sky-600 mt-1">${stats.pctExecYa}%</div>
               <div class="text-xs text-slate-500 mt-1">Total ${stats.totalYa} kegiatan terlaksana</div>
             </div>
-            <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-2xs">
+            <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm">
               <div class="text-xs font-bold text-amber-700 uppercase">Tidak Melaksanakan (Tidak)</div>
               <div class="text-3xl font-extrabold text-amber-600 mt-1">${stats.pctExecTidak}%</div>
               <div class="text-xs text-slate-500 mt-1">Total ${stats.totalTidak} kegiatan terlewat</div>
@@ -1956,7 +1888,7 @@
       const ixStudentsCount = getActiveStudents().filter(s => s.angkatan === 'IX').length;
 
       return `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-5 animate-fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5 animate-fade-in">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h3 class="text-lg font-extrabold text-slate-900">Manajemen Akun Siswa & Kenaikan Kelas</h3>
@@ -1964,7 +1896,7 @@
             </div>
             <div class="flex flex-wrap gap-2">
               <button type="button" data-action="archive-all-ix"
-                class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs">
+                class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm">
                 <i class="fa-solid fa-graduation-cap"></i> Masukkan Ke Daftar Siswa Yang Sudah Lulus (${ixStudentsCount})
               </button>
               <button type="button" data-action="open-promote-modal"
@@ -2065,7 +1997,7 @@
       const b = DB.branding;
 
       return `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-5 animate-fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5 animate-fade-in">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4 no-print">
             <div>
               <h3 class="text-lg font-extrabold text-slate-900">Unduh & Cetak Daftar Akun Siswa (1 Lembar HVS F4 Per Kelas)</h3>
@@ -2085,7 +2017,7 @@
               </button>
 
               <button type="button" data-action="print-f4-sheet"
-                class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs">
+                class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm">
                 <i class="fa-solid fa-print"></i> Unduh / Cetak 1 Lembar F4 (PDF)
               </button>
             </div>
@@ -2158,7 +2090,7 @@
       });
 
       return `
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-6 animate-fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6 animate-fade-in">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
             <div class="space-y-1">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">
@@ -2246,7 +2178,7 @@
     function renderAdminExcelSection() {
       return `
         <div class="space-y-6 animate-fade-in">
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <h3 class="text-lg font-extrabold text-slate-900">Unggah File Excel Data Siswa (Otomatis Buat ID & Sandi)</h3>
@@ -2255,12 +2187,12 @@
                 </p>
               </div>
               <button type="button" data-action="download-excel-template"
-                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 shrink-0 cursor-pointer shadow-xs">
+                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 shrink-0 cursor-pointer shadow-sm">
                 <i class="fa-solid fa-download"></i> Download Template Excel (.xlsx)
               </button>
             </div>
 
-            <div class="border-2 border-dashed border-purple-300 bg-purple-50/40 rounded-2xl p-8 text-center space-y-3">
+            <div class="border-2 border-dashed border-purple-300 bg-purple-50 rounded-2xl p-8 text-center space-y-3">
               <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl mx-auto">
                 <i class="fa-solid fa-file-excel"></i>
               </div>
@@ -2279,7 +2211,7 @@
           </div>
 
           ${APP_STATE.lastGeneratedAccounts.length > 0 ? `
-            <div class="bg-white rounded-2xl border border-emerald-200 p-6 shadow-2xs space-y-4">
+            <div class="bg-white rounded-2xl border border-emerald-200 p-6 shadow-sm space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h4 class="text-base font-extrabold text-emerald-900">
@@ -2326,7 +2258,7 @@
     function renderAdminTeachersSection() {
       const teachers = DB.users.filter(u => u.role === 'guru');
       return `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-5 animate-fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5 animate-fade-in">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h3 class="text-lg font-extrabold text-slate-900">Manajemen Akun Guru</h3>
@@ -2385,7 +2317,7 @@
       const angkatans = ['VII', 'VIII', 'IX'];
       return `
         <div class="space-y-5 animate-fade-in">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-wrap items-center justify-between gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
             <div>
               <h3 class="text-lg font-extrabold text-slate-900">Struktur 3 Angkatan & 21 Kelas</h3>
               <p class="text-xs text-slate-500">Setiap angkatan (VII, VIII, IX) memiliki 7 rombongan belajar (A sampai G).</p>
@@ -2407,7 +2339,7 @@
               const clsList = DB.classes.filter(c => c.angkatan === ang);
               const totalAngStudents = getActiveStudents().filter(u => u.angkatan === ang).length;
               return `
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3 flex flex-col justify-between">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 flex flex-col justify-between">
                   <div class="space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                       <span class="text-base font-extrabold text-slate-900">Angkatan ${ang}</span>
@@ -2417,7 +2349,7 @@
                       ${clsList.map(c => {
                         const cnt = getActiveStudents().filter(u => u.kelas === c.namaKelas).length;
                         return `
-                          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
                             <span class="text-xs sm:text-sm font-bold text-slate-800">Kelas ${escapeHtml(c.namaKelas)}</span>
                             <span class="text-xs font-semibold text-slate-600">${cnt} Siswa</span>
                           </div>
@@ -2444,7 +2376,7 @@
     function renderAdminBrandingSection() {
       const b = DB.branding;
       return `
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-6 animate-fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6 animate-fade-in">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
             <div>
               <h3 class="text-lg font-extrabold text-slate-900">Pengaturan Logo Sekolah, Judul Web & Teks Halaman Login</h3>
@@ -2460,7 +2392,7 @@
 
           <form id="admin-branding-form" class="space-y-6">
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-              <div class="w-20 h-20 rounded-2xl bg-white border border-slate-300 flex items-center justify-center overflow-hidden shrink-0 shadow-xs">
+              <div class="w-20 h-20 rounded-2xl bg-white border border-slate-300 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
                 ${b.logoDataUrl
                   ? `<img src="${b.logoDataUrl}" alt="Preview Logo" class="w-full h-full object-contain p-1.5" />`
                   : `<i class="fa-solid fa-school text-3xl text-slate-400"></i>`
@@ -2578,7 +2510,7 @@
 
     function renderAdminSecuritySection() {
       return `
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs max-w-lg animate-fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm max-w-lg animate-fade-in">
           <h3 class="text-lg font-extrabold text-slate-900">Ubah Kata Sandi Admin</h3>
           <p class="text-xs text-slate-500 mt-1">Ganti kata sandi default Admin demi keamanan pengelolaan akun siswa dan guru.</p>
 
@@ -3512,17 +3444,6 @@
       } else if (action === 'logout') {
         APP_STATE.currentUser = null;
         try { localStorage.removeItem(STORAGE_KEYS.SESSION); } catch (err) {}
-        renderApp();
-      } else if (action === 'apply-sim-time') {
-        const val = document.getElementById('sim-wib-input')?.value;
-        if (val) {
-          TIME_STATE.simulatedIso = val;
-          showToast('Waktu simulasi WIB diterapkan.', 'info');
-          renderApp();
-        }
-      } else if (action === 'reset-sim-time') {
-        TIME_STATE.simulatedIso = null;
-        showToast('Kembali ke waktu WIB real-time.', 'info');
         renderApp();
       } else if (action === 'set-student-tab') {
         APP_STATE.studentTab = target.getAttribute('data-tab');
